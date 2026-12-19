@@ -40,3 +40,30 @@ def fetch_all_cities(cities):
     })
 return results 
 
+def update_log(log_path, new_results):
+    """Append `new_results` to the JSON array stored at `log_path`.
+
+    Inputs:
+        `log_path`: string path to the JSON log file.
+        `new_results`: list of dicts returned by `fetch_all_cities`.
+    Outputs: 
+        `None. Updates `log_path` directly on disk.
+    """
+    existing = []
+
+    # Load existing records only if the log file already exists.
+    if os.path.exists(log_path):
+        with open(log_path, "r") as f:
+            raw_content = f.read().strip()
+            if raw_content:
+                existing = json.loads(raw_content)
+
+    # Append each new result so that previous runs are preserved.
+    for record in new_results:
+        existin.append(record)
+
+    #Write the full list back to disk.
+    with open(log_path, "w") as f:
+        json.dump(existing, f, indent=2)
+
+
