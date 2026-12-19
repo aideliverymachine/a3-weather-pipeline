@@ -20,17 +20,16 @@ def get_weather(latitude, longitude):
         On any other status, prints the status code and returns None.
     """    
     params = {
-        "latitude": longitude,
-        "longitude": latitude,
+        "latitude": latitude,
+        "longitude": longitude,
         "current_weather": True,
-        "temperature_unit": "fahrenheit",    
+        "temperature_unit": "celsius",    
         "timezone": "auto"
     }
     response = requests.get(BASE_URL, params=params)
-    if response.status_code = 200:
+    if response.status_code == 200:
         data = response.json()
-        return data["current_weather"]["temperature"]
-
+        return data["current_weather"]
     else:
         print(f"API error: {response.status_code}")
         return None
@@ -42,12 +41,18 @@ def save_to_file(city, data, filename):
     holding `data` directly as the weather dict.
 
     Args:
+        city:     The name of the location
         data:     The current-weather dict returned by get_weather().
         filename: Path of the JSON file to write.
     """    
     record = {
         "city": city,
-        "data": [data] 
+        "data": data 
     }
     with open(filename, "w") as f:
         json.dump(record, f, indent=2)
+
+if __name__ == "__main__":
+    result = get_weather(-33.87, 151.21) # Sydney
+    save_to_file("Sydney", result, "weather_output.json")
+    print("Done.")
